@@ -1,6 +1,35 @@
 ---
 title: 兰天游
 description: 兰天游（Tianyou Lan）的个人主页，记录具身智能数据基础设施、软件工程与机器学习的思考和实践。
+posts:
+  - title: 工具驱动的科学革命
+    url: /tool-driven-scientific-revolutions
+    date: "2026-10-27"
+    translation: true
+  - title: API for eai
+    url: /api-for-eai
+    date: "2026-10-14"
+  - title: 人类示范数据对具身智能有用吗
+    url: /human-data-contribution
+    date: "2026-10-14"
+  - title: 具身智能基础设施：infra for EAI
+    url: /infra-for-eai
+    date: "2026-10-13"
+  - title: Foundry
+    url: /real-moat-is-foundry
+    date: "2026-10-14"
+  - title: 机器人学习的新数据层
+    url: /rerun-data-layer
+    date: "2026-10-14"
+    translation: true
+  - title: 机器人学习的数据层税
+    url: /data-layer-tax
+    date: "2026-10-14"
+    translation: true
+  - title: Humanity's Last Machine：人形机器人硬件深度解析
+    url: /humanitys-last-machine
+    date: "2026-10-14"
+    translation: true
 head:
   - - link
     - rel: canonical
@@ -58,11 +87,3 @@ head:
 ---
 
 # 兰天游
-
-- [API for eai](/api-for-eai)
-- [人类示范数据对具身智能有用吗](/human-data-contribution)
-- [具身智能基础设施：infra for EAI](/infra-for-eai)
-- [Foundry](/real-moat-is-foundry)
-- [机器人学习的新数据层（译文）](/rerun-data-layer)
-- [机器人学习的数据层税（译文）](/data-layer-tax)
-- [Humanity's Last Machine：人形机器人硬件深度解析（译文）](/humanitys-last-machine)

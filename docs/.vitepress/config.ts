@@ -1,7 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vitepress";
 
-import { profile } from "./theme/options";
+import { imageFigures } from "./markdown/figures.ts";
+import { profile } from "./theme/options.ts";
 
 export default defineConfig({
   lang: "zh-CN",
@@ -17,7 +18,15 @@ export default defineConfig({
     ["meta", { name: "theme-color", content: "#ffffff" }],
   ],
   markdown: {
-    anchor: false,
+    config(md) {
+      md.use(imageFigures);
+    },
+    // Headings need stable ids for the article TOC, but the quiet theme does
+    // not render permalink symbols beside every heading.
+    anchor: {
+      permalink: () => {},
+    },
+    headers: { level: [2, 3] },
     image: { lazyLoad: true },
     theme: "github-light",
   },

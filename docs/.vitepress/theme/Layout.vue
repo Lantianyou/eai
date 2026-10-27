@@ -2,11 +2,16 @@
 import { computed } from "vue";
 import { useData, useRoute } from "vitepress";
 
+import ArticleToc from "./ArticleToc.vue";
+import HomeIndex from "./HomeIndex.vue";
 import { profile } from "./options";
 import { isExternal } from "./links";
 
 const { page } = useData();
 const route = useRoute();
+const isHome = computed(() => route.path === "/");
+const isResume = computed(() => route.path === "/resume/");
+const isArticle = computed(() => !isHome.value && route.path !== "/about/" && !isResume.value);
 const dates = computed(() => {
   const { date, updated } = page.value.frontmatter;
   return {
@@ -19,25 +24,20 @@ const dates = computed(() => {
 <template>
   <div
     class="flex min-h-dvh justify-center p-[clamp(20px,4vw,48px)]"
-    :class="{ 'resume-layout': page.path === '/resume/' }"
+    :class="{ 'resume-layout': isResume }"
   >
-    <div
-      class="flex w-full flex-col"
-      :class="
-        route.path !== '/' && route.path !== '/about/' && route.path !== '/resume/'
-          ? 'max-w-[760px]'
-          : 'max-w-[600px]'
-      "
-    >
+    <div class="flex w-full flex-col" :class="isArticle ? 'max-w-[700px]' : 'max-w-[600px]'">
       <main
         class="site-main"
         :class="{
-          'is-home': route.path === '/',
-          'is-article vp-doc': route.path !== '/' && route.path !== '/about/',
+          'is-home': isHome,
+          'is-article vp-doc': isArticle,
         }"
       >
+        <ArticleToc v-if="isArticle" />
         <Content />
-        <p v-if="route.path !== '/' && route.path !== '/resume/'" class="article-meta">
+        <HomeIndex v-if="isHome" />
+        <p v-if="!isHome && !isResume" class="article-meta">
           <a href="/" rel="author">{{ profile.name }}</a>
           <template v-if="dates.published">
             · 发布于 <time :datetime="dates.published">{{ dates.published.slice(0, 10) }}</time>
@@ -49,8 +49,8 @@ const dates = computed(() => {
       </main>
 
       <nav
-        v-if="route.path !== '/resume/'"
-        class="rise-in flex gap-6 pt-5 text-xs tracking-[0.04em] text-muted [transition-delay:0.4s]"
+        v-if="!isResume"
+        class="rise-in site-nav flex gap-6 pt-5 text-xs tracking-[0.04em] text-muted"
         aria-label="Elsewhere"
       >
         <a
@@ -59,7 +59,6 @@ const dates = computed(() => {
           :href="item.link"
           :target="isExternal(item.link) ? '_blank' : undefined"
           :rel="isExternal(item.link) ? 'noopener' : undefined"
-          class="transition-colors duration-[250ms] ease-[ease] hover:text-ink"
         >
           {{ item.text }}
           <span v-if="isExternal(item.link)" class="sr-only"> (opens in a new tab)</span>
