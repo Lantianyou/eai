@@ -8,6 +8,7 @@ export default defineConfig({
   lang: "zh-CN",
   title: profile.englishName,
   description: profile.description,
+  appearance: false,
   cleanUrls: true,
   // Keep the private resume available to local development, but exclude it
   // from production builds used by the deploy script.
@@ -28,7 +29,6 @@ export default defineConfig({
     },
     headers: { level: [2, 3] },
     image: { lazyLoad: true },
-    theme: "github-light",
   },
   vite: {
     plugins: [tailwindcss()],

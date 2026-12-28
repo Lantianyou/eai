@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "vitepress/dist/client/theme-default/styles/vars.css";
-@import "vitepress/dist/client/theme-default/styles/components/vp-doc.css";
 
 /* ———— tokens ———— */
 @theme {
@@ -29,25 +27,20 @@
 
 /* ———— restrained entrance ———— */
 .rise-in,
-.site-main.is-home > *,
-.site-main.is-article > h1,
-.site-main.is-article > h1 + * {
+.site-main.is-home > * {
   transition:
     opacity 0.65s var(--ease-rise),
     translate 0.65s var(--ease-rise);
 }
 
 .site-main.is-home > *:nth-child(2),
-.site-main.is-article > h1 + *,
 .site-nav {
   transition-delay: 80ms;
 }
 
 @starting-style {
   .rise-in,
-  .site-main.is-home > *,
-  .site-main.is-article > h1,
-  .site-main.is-article > h1 + * {
+  .site-main.is-home > * {
     opacity: 0;
     translate: 0 10px;
   }
@@ -98,7 +91,7 @@
     @apply text-[22px] leading-[1.3] tracking-[-0.01em] font-semibold text-balance mb-6;
   }
 
-  .site-main p {
+  .site-main:not(.is-article) p {
     @apply text-[15px] leading-[1.75] text-body mb-[1em];
   }
 
@@ -179,85 +172,9 @@
     white-space: nowrap;
   }
 
-  /* ———— articles: a clearer reading hierarchy ———— */
+  /* ———— articles: VitePress .vp-doc handles Markdown typography ———— */
   .site-main.is-article {
     position: relative;
-  }
-
-  .site-main.is-article h1 {
-    margin-bottom: 1.5rem;
-    font-size: clamp(30px, 4vw, 36px);
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  .site-main.is-article h2,
-  .site-main.is-article h3,
-  .site-main.is-article h4 {
-    color: var(--color-ink);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    scroll-margin-top: 2rem;
-    text-wrap: balance;
-  }
-
-  .site-main.is-article h2 {
-    margin: 3rem 0 1rem;
-    padding: 0;
-    border: 0;
-    font-size: 21px;
-    line-height: 1.45;
-  }
-
-  .site-main.is-article h3 {
-    margin: 2.25rem 0 0.75rem;
-    font-size: 18px;
-    line-height: 1.5;
-  }
-
-  .site-main.is-article h4 {
-    margin: 1.75rem 0 0.625rem;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-
-  .site-main.is-article p,
-  .site-main.is-article li {
-    font-size: 16px;
-    line-height: 1.85;
-  }
-
-  .site-main.is-article p {
-    margin-bottom: 1.2em;
-  }
-
-  .site-main.is-article blockquote {
-    margin: 2rem 0;
-    padding: 0.25rem 0 0.25rem 1.25rem;
-    border-left: 1px solid var(--color-hairline);
-    color: var(--color-muted);
-  }
-
-  .site-main.is-article blockquote p {
-    color: var(--color-muted);
-    font-size: 14px;
-    line-height: 1.75;
-  }
-
-  /* ———— monochrome links with a persistent affordance ———— */
-  .site-main.is-article a {
-    color: var(--color-ink);
-    text-decoration-line: underline;
-    text-decoration-color: var(--color-faint);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color 180ms ease;
-  }
-
-  .site-main.is-article a:hover {
-    color: var(--color-ink);
-    text-decoration-color: var(--color-ink);
   }
 
   /* Standalone Markdown images are transformed into figure elements.
@@ -404,15 +321,6 @@
 }
 
 @media (max-width: 640px) {
-  .site-main.is-article h1 {
-    font-size: 30px;
-  }
-
-  .site-main.is-article h2 {
-    margin-top: 2.5rem;
-    font-size: 20px;
-  }
-
   .home-index a {
     grid-template-columns: 24px minmax(0, 1fr) auto;
     column-gap: 10px;

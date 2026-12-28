@@ -34,12 +34,12 @@ const dates = computed(() => {
         class="site-main"
         :class="{
           'is-home': isHome,
-          'is-article vp-doc': isArticle,
+          'is-article': isArticle,
           'is-tool': isTool,
         }"
       >
         <ArticleToc v-if="isArticle" />
-        <Content />
+        <Content :class="{ 'vp-doc': isArticle }" />
         <HomeIndex v-if="isHome" />
         <p v-if="!isHome && !isResume" class="article-meta">
           <a href="/" rel="author">{{ profile.name }}</a>
