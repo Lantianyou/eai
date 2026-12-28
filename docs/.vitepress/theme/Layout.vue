@@ -11,7 +11,10 @@ const { page } = useData();
 const route = useRoute();
 const isHome = computed(() => route.path === "/");
 const isResume = computed(() => route.path === "/resume/");
-const isArticle = computed(() => !isHome.value && route.path !== "/about/" && !isResume.value);
+const isTool = computed(() => Boolean(page.value.frontmatter.tool));
+const isArticle = computed(
+  () => !isHome.value && route.path !== "/about/" && !isResume.value && !isTool.value,
+);
 const dates = computed(() => {
   const { date, updated } = page.value.frontmatter;
   return {
@@ -26,7 +29,10 @@ const dates = computed(() => {
     class="flex min-h-dvh justify-center p-[clamp(20px,4vw,48px)]"
     :class="{ 'resume-layout': isResume }"
   >
-    <div class="flex w-full flex-col" :class="isArticle ? 'max-w-[700px]' : 'max-w-[600px]'">
+    <div
+      class="flex w-full flex-col"
+      :class="isArticle ? 'max-w-[700px]' : isTool ? 'max-w-[560px]' : 'max-w-[600px]'"
+    >
       <main
         class="site-main"
         :class="{

@@ -5,7 +5,9 @@ posts:
   - title: 德州扑克 · 极简速查（6人桌）
     url: /poker
     date: "2026-12-28"
-    standalone: true
+  - title: 德州扑克极简速查：设计思路与 330 万手量化评估
+    url: /poker-explained
+    date: "2026-12-28"
   - title: 工具驱动的科学革命
     url: /tool-driven-scientific-revolutions
     date: "2026-10-27"

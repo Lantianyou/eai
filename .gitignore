@@ -1,7 +1,4 @@
 node_modules/
-docs/.vuepress/dist/
-docs/.vuepress/.temp/
-docs/.vuepress/.cache/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 docs/.vitepress/.temp/
@@ -12,6 +9,6 @@ docs/resume.md
 *.local
 
 # Private resume source and generated exports
-docs/.vuepress/public/resume/
+docs/public/resume/
 
 private/

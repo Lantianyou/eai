@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: read
   deployments: write
@@ -29,9 +33,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm check
+
+      - run: pnpm typecheck
+
       - run: pnpm images:webp
 
-      - run: pnpm build
+      - run: PUBLIC_BUILD=1 pnpm build
 
       - uses: cloudflare/wrangler-action@v4
         with:
