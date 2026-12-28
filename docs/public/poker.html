@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://lantianyou.com/poker" />
+    <title>德州扑克 · 手机极简速查（6人桌） | 兰天游</title>
+    <meta
+      name="description"
+      content="德州扑克 6 人现金桌手机极简速查：翻前两档开池与 3-bet/4-bet 应对、翻后四档攻防合一与实战红线。"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="德州扑克 · 手机极简速查（6人桌）" />
+    <meta property="og:description" content="6 人现金桌策略零缩水去重版，上桌前 30 秒扫完。" />
+    <meta property="og:url" content="https://lantianyou.com/poker" />
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --surface-pill: #f1f5f9;
+        --text: #0f172a;
+        --text-2: #334155;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+
+        --green: #059669;
+        --green-deep: #065f46;
+        --green-bg: #ecfdf5;
+        --green-border: #a7f3d0;
+
+        --blue: #2563eb;
+        --blue-deep: #1e40af;
+        --blue-bg: #eff6ff;
+        --blue-border: #bfdbfe;
+
+        --amber: #d97706;
+        --amber-deep: #92400e;
+        --amber-bg: #fffbeb;
+        --amber-border: #fde68a;
+
+        --red: #dc2626;
+        --red-deep: #991b1b;
+        --red-bg: #fef2f2;
+        --red-border: #fecaca;
+
+        --slate-bg: #f1f5f9;
+        --slate-border: #cbd5e1;
+
+        --nav-bg: rgba(241, 245, 249, 0.88);
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-soft: #19243d;
+        --surface-pill: #1e293b;
+        --text: #f1f5f9;
+        --text-2: #cbd5e1;
+        --muted: #94a3b8;
+        --border: #24324d;
+        --border-strong: #334155;
+
+        --green: #34d399;
+        --green-deep: #6ee7b7;
+        --green-bg: rgba(16, 185, 129, 0.12);
+        --green-border: rgba(52, 211, 153, 0.32);
+
+        --blue: #60a5fa;
+        --blue-deep: #93c5fd;
+        --blue-bg: rgba(59, 130, 246, 0.13);
+        --blue-border: rgba(96, 165, 250, 0.32);
+
+        --amber: #fbbf24;
+        --amber-deep: #fcd34d;
+        --amber-bg: rgba(245, 158, 11, 0.13);
+        --amber-border: rgba(251, 191, 36, 0.32);
+
+        --red: #f87171;
+        --red-deep: #fca5a5;
+        --red-bg: rgba(239, 68, 68, 0.13);
+        --red-border: rgba(248, 113, 113, 0.32);
+
+        --slate-bg: rgba(148, 163, 184, 0.12);
+        --slate-border: rgba(148, 163, 184, 0.28);
+
+        --nav-bg: rgba(11, 17, 32, 0.88);
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          "PingFang SC",
+          "Hiragino Sans GB",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      }
+
+      .app {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 12px 14px 16px;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .spade {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #065f46, #059669);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        box-shadow: 0 3px 8px rgba(5, 150, 105, 0.28);
+      }
+      .title {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.2px;
+        line-height: 1.2;
+      }
+      .subtitle {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .theme-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 10px;
+        height: 34px;
+        padding: 0 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        box-shadow: var(--shadow);
+      }
+
+      /* Sticky Nav */
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--nav-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        margin: 0 -14px 12px;
+        padding: 8px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 4px;
+      }
+      .nav a {
+        text-decoration: none;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-2);
+        padding: 6px 4px;
+        border-radius: 8px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .nav a:active,
+      .nav a.active {
+        background: var(--green-bg);
+        color: var(--green-deep);
+      }
+
+      /* Notation strip */
+      .notation {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 8px 11px;
+        margin-bottom: 10px;
+      }
+      .notation b {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      /* Global Rule Card */
+      .hero-rules {
+        background: var(--green-bg);
+        border: 1px solid var(--green-border);
+        border-left: 4px solid var(--green);
+        border-radius: 12px;
+        padding: 11px 13px;
+        margin-bottom: 16px;
+      }
+      .hero-rules-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--green-deep);
+        letter-spacing: 0.4px;
+        margin-bottom: 6px;
+      }
+      .hero-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 13.5px;
+        color: var(--text);
+      }
+      .hero-list li {
+        padding-left: 14px;
+        position: relative;
+      }
+      .hero-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--green);
+        font-weight: 900;
+      }
+
+      /* Section */
+      .section {
+        scroll-margin-top: 62px;
+        margin-bottom: 18px;
+      }
+      .sec-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 9px;
+        padding: 0 2px;
+      }
+      .sec-title-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sec-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sec-title {
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .sec-hint {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      /* Card */
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 12px 13px;
+        box-shadow: var(--shadow);
+      }
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        padding-bottom: 8px;
+        margin-bottom: 9px;
+        border-bottom: 1px solid var(--border);
+      }
+      .card-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .card-sub {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      /* Position rows */
+      .pos-block {
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        margin-bottom: 8px;
+      }
+      .pos-block:last-child {
+        margin-bottom: 0;
+      }
+      .pos-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+      }
+      .pos-name {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .pos-meta {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .hands {
+        font-size: 14px;
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .hands strong {
+        color: var(--green-deep);
+        font-weight: 800;
+      }
+      .footnote {
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Action rows */
+      .row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--border);
+        font-size: 13.8px;
+      }
+      .row:first-of-type {
+        padding-top: 0;
+      }
+      .row:last-of-type {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .row-body {
+        flex: 1;
+        min-width: 0;
+        color: var(--text);
+      }
+
+      /* Badges & Mono */
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .tag-g {
+        background: var(--green-bg);
+        color: var(--green-deep);
+        border: 1px solid var(--green-border);
+      }
+      .tag-b {
+        background: var(--blue-bg);
+        color: var(--blue-deep);
+        border: 1px solid var(--blue-border);
+      }
+      .tag-a {
+        background: var(--amber-bg);
+        color: var(--amber-deep);
+        border: 1px solid var(--amber-border);
+      }
+      .tag-r {
+        background: var(--red-bg);
+        color: var(--red-deep);
+        border: 1px solid var(--red-border);
+      }
+      .tag-s {
+        background: var(--slate-bg);
+        color: var(--text-2);
+        border: 1px solid var(--slate-border);
+      }
+
+      .code {
+        display: inline-block;
+        font-family: "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 800;
+        background: var(--surface-pill);
+        border: 1px solid var(--border);
+        padding: 0 5px;
+        border-radius: 5px;
+        color: var(--text);
+        line-height: 1.45;
+      }
+      .c-g {
+        color: var(--green-deep);
+        font-weight: 800;
+      }
+      .c-b {
+        color: var(--blue-deep);
+        font-weight: 800;
+      }
+      .c-a {
+        color: var(--amber-deep);
+        font-weight: 800;
+      }
+      .c-r {
+        color: var(--red-deep);
+        font-weight: 800;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      /* Postflop 4-Tier Cards */
+      .tier {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left-width: 4px;
+        border-radius: 13px;
+        padding: 11px 13px;
+        box-shadow: var(--shadow);
+      }
+      .tier-g {
+        border-left-color: var(--green);
+      }
+      .tier-a {
+        border-left-color: var(--amber);
+      }
+      .tier-b {
+        border-left-color: var(--blue);
+      }
+      .tier-s {
+        border-left-color: var(--muted);
+      }
+
+      .tier-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        margin-bottom: 8px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--border);
+      }
+      .tier-name {
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .tier-ex {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .act-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .act {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13.6px;
+        line-height: 1.5;
+      }
+      .act-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 1px 6px;
+        border-radius: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* Redline cards */
+      .alert-card {
+        border-radius: 12px;
+        padding: 11px 13px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .alert-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13.6px;
+        line-height: 1.5;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed var(--border);
+      }
+      .alert-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        padding-top: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .back-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand">
+          <div class="spade">♠</div>
+          <div>
+            <div class="title">德州扑克 · 手机极简速查</div>
+            <div class="subtitle">6人现金桌 · 策略零缩水 · 上桌前 30 秒扫完</div>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+          🌙 夜间
+        </button>
+      </header>
+
+      <!-- STICKY QUICK NAV -->
+      <div class="nav-wrap">
+        <nav class="nav">
+          <a href="#preflop" class="active">一 · 翻前</a>
+          <a href="#postflop">二 · 翻后4档</a>
+          <a href="#rules">三 · 调整红线</a>
+        </nav>
+      </div>
+
+      <!-- NOTATION -->
+      <div class="notation">
+        <span><b>大牌</b> = 两张 ≥10（A/K/Q/J/T）</span>
+        <span><b>s</b> = 同花</span>
+        <span><b>+</b> = 向上更大</span>
+        <span><b>未列出全弃</b></span>
+      </div>
+
+      <!-- GLOBAL RULES -->
+      <div class="hero-rules">
+        <div class="hero-rules-title">上桌总规矩</div>
+        <ul class="hero-list">
+          <li>除大盲外，翻前<b class="c-r">绝不平跟</b>。</li>
+          <li>
+            翻前开池 <b class="c-g">3bb</b>（前有平跟每人 +1bb）；翻后默认打
+            <b class="c-g">½~⅔ 池</b>。
+          </li>
+          <li>
+            翻前平跟先动<b class="c-a">默认过牌</b>；多人池（≥3人）<b class="c-r">绝不诈唬</b>。
+          </li>
+        </ul>
+      </div>
+
+      <!-- SECTION 1: PREFLOP -->
+      <section class="section" id="preflop">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">1</span>
+            <h2 class="sec-title">翻前决策</h2>
+          </div>
+          <span class="sec-hint">按当前局面直接看对应卡</span>
+        </div>
+
+        <div class="stack">
+          <!-- Open -->
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">① 前面全弃 → 开池加到 3bb</span>
+              <span class="card-sub">只分前 / 后两档</span>
+            </div>
+            <div class="pos-block">
+              <div class="pos-label">
+                <span class="pos-name">前位开池</span>
+                <span class="pos-meta">枪口 / 中位（后有 4~5 人）</span>
+              </div>
+              <div class="hands">
+                <strong>66+</strong> · <strong>同花 A</strong> · <strong>同花大牌</strong> ·
+                不同花只留 <strong>AJ+、KQ</strong>
+              </div>
+            </div>
+            <div class="pos-block">
+              <div class="pos-label">
+                <span class="pos-name">后位开池</span>
+                <span class="pos-meta">CO / 按钮 / 小盲（后有 1~3 人）</span>
+              </div>
+              <div class="hands">
+                <strong>全对子（22+）</strong> · <strong>同花 A / K</strong> ·
+                <strong>全部大牌</strong> · <strong>同花连张（54s+）</strong>
+              </div>
+              <div class="footnote">可选：按钮 / 小盲可多玩任意 A</div>
+            </div>
+          </div>
+
+          <!-- Facing Raise -->
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">② 前面已经有人加注</span>
+              <span class="card-sub">其余除大盲全弃</span>
+            </div>
+            <div class="row">
+              <span class="tag tag-g">3-bet · 3倍</span>
+              <div class="row-body">
+                <span class="code">TT+</span> <span class="code">AQ+</span>
+                <span class="code">KQs</span> → 加到对手的 <b>3 倍</b>。
+              </div>
+            </div>
+            <div class="row">
+              <span class="tag tag-b">大盲平跟</span>
+              <div class="row-body">
+                用「<b>后位开池牌</b>」跟注。<br />
+                <span class="muted">对手开 ≥4bb 大注时，收紧到「前位开池牌」。</span>
+              </div>
+            </div>
+            <div class="row">
+              <span class="tag tag-r">其他位置</span>
+              <div class="row-body">不是 3-bet 牌就<b class="c-r">直接弃</b>。</div>
+            </div>
+          </div>
+
+          <!-- Facing 3-bet -->
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">③ 你开池后被再加（遇 3-bet）</span>
+              <span class="card-sub">按牌力一刀切</span>
+            </div>
+            <div class="row">
+              <span class="tag tag-g">4-bet · 2.5倍</span>
+              <div class="row-body">
+                <span class="code">QQ+</span> <span class="code">AK</span> → 加到对手的
+                <b>2.5 倍</b>。
+              </div>
+            </div>
+            <div class="row">
+              <span class="tag tag-b">平跟看牌</span>
+              <div class="row-body">
+                <span class="code">TT–JJ</span> <span class="code">AQ</span> + <b>同花大牌</b>。
+              </div>
+            </div>
+            <div class="row">
+              <span class="tag tag-r">其余 / 4-bet</span>
+              <div class="row-body">
+                其余<b class="c-r">全弃</b>。遇对方再 4-bet 或全下，<b>只留 AA / KK 接招</b>。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: POSTFLOP -->
+      <section class="section" id="postflop">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">2</span>
+            <h2 class="sec-title">翻后：手牌分 4 档（攻防合一）</h2>
+          </div>
+          <span class="sec-hint">不背牌面</span>
+        </div>
+
+        <div class="stack">
+          <!-- Tier 1 -->
+          <div class="tier tier-g">
+            <div class="tier-head">
+              <span class="tier-name c-g">🟢 强牌 · 打价值</span>
+              <span class="tier-ex">顶对配 A/K/Q · 超对 · 两对 · 三条+</span>
+            </div>
+            <div class="act-grid">
+              <div class="act">
+                <span class="act-label tag-g">主动</span>
+                <div>
+                  牌面安全连打 <b>2~3 街</b>（<b class="c-g">½~⅔ 池</b
+                  >）；河牌先问「更差的牌会跟吗？」，拿不准就免费过牌。
+                </div>
+              </div>
+              <div class="act">
+                <span class="act-label tag-b">挨打</span>
+                <div>
+                  顶对<b class="c-b">跟注</b>，两对+翻牌可直接<b class="c-g">加注</b
+                  >；转河遇加注或重注只留<b>两对+</b>（遇小注的好顶对可跟），<b class="c-r"
+                    >普通一对果断弃</b
+                  >。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="tier tier-a">
+            <div class="tier-head">
+              <span class="tier-name c-a">🟡 中牌 · 控池摊牌</span>
+              <span class="tier-ex">弱顶对 · 中对 · 底对</span>
+            </div>
+            <div class="act-grid">
+              <div class="act">
+                <span class="act-label tag-a">主动</span>
+                <div>尽量<b class="c-a">过牌</b>把底池做小，低成本看摊牌。</div>
+              </div>
+              <div class="act">
+                <span class="act-label tag-r">挨打</span>
+                <div>
+                  翻牌可<b class="c-b">跟 1 枪</b>，<b
+                    >转牌继续挨打直接<span class="c-r">弃</span></b
+                  >。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="tier tier-b">
+            <div class="tier-head">
+              <span class="tier-name c-b">🔵 强听牌 · 按赔率打</span>
+              <span class="tier-ex">同花（4张同花） · 两头顺</span>
+            </div>
+            <div class="act-grid">
+              <div class="act">
+                <span class="act-label tag-g">主动</span>
+                <div>
+                  单挑有进攻权，翻牌打 <b class="c-g">半池</b> 半诈唬；被跟后转牌没中就<b
+                    class="c-a"
+                    >过牌</b
+                  >看免费牌。
+                </div>
+              </div>
+              <div class="act">
+                <span class="act-label tag-b">挨打</span>
+                <div>
+                  对手打 <b class="c-b">≤ 半池跟</b>，<b class="c-r">&gt; 半池弃</b>。<span
+                    class="muted"
+                    >（小同花小心撞大花）</span
+                  >
+                </div>
+              </div>
+              <div class="act">
+                <span class="act-label tag-g">双听</span>
+                <div>
+                  <b>花 + 顺双听</b>命中率极高，<b>大注也<span class="c-b">跟</span></b
+                  >（翻牌甚至可加注全下）。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 4 -->
+          <div class="tier tier-s">
+            <div class="tier-head">
+              <span class="tier-name">⚪ 空气 / 弱听 · 直接放弃</span>
+              <span class="tier-ex">没中对子 · 卡顺</span>
+            </div>
+            <div class="act-grid">
+              <div class="act">
+                <span class="act-label tag-s">主动</span>
+                <div>
+                  直接<b class="c-a">过牌放弃</b>。仅单挑你翻前加注且翻牌出
+                  <b>A / K 高牌</b> 时，可小偷 1 枪，被跟放弃。
+                </div>
+              </div>
+              <div class="act">
+                <span class="act-label tag-r">挨打</span>
+                <div>卡顺与空气一律<b class="c-r">直接弃</b>。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ADJUSTMENTS & REDLINES -->
+      <section class="section" id="rules">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">3</span>
+            <h2 class="sec-title">实战调整与红线</h2>
+          </div>
+          <span class="sec-hint">看不清对手就按默认打</span>
+        </div>
+
+        <div class="alert-card">
+          <div class="alert-item">
+            <span class="tag tag-a">危险降级</span>
+            <div>
+              公牌凑出 <b>3 张同花</b>、<b>4 张连顺</b> 或发出更大的 <b>A / K</b> →
+              手里单对立刻降为「<b>中牌</b>」（停止进攻，改过牌）。
+            </div>
+          </div>
+          <div class="alert-item">
+            <span class="tag tag-s">河牌心态</span>
+            <div>
+              新手<b>河牌基本不诈唬</b>；已投筹码不算沉没成本，绝不因“前面跟了”就硬跟到底，拿不准就弃。
+            </div>
+          </div>
+          <div class="alert-item">
+            <span class="tag tag-a">爱跟松人</span>
+            <div><b>彻底零诈唬！</b>拿到顶对及以上大胆打 <b class="c-g">⅔~满池</b> 多收钱。</div>
+          </div>
+          <div class="alert-item">
+            <span class="tag tag-r">少入紧人</span>
+            <div><b>彻底零抓诈！</b>他一旦连打重注或加注，<b class="c-r">单对直接秒弃</b>。</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>低级别赢钱靠「大牌多拿价值 + 不乱付钱」，不是靠花哨诈唬</div>
+        <a class="back-link" href="/">← 返回 lantianyou.com</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const btn = document.getElementById("themeBtn");
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+        function getSavedTheme() {
+          try {
+            return localStorage.getItem("poker_cheat_theme");
+          } catch (e) {
+            return null;
+          }
+        }
+        function saveTheme(val) {
+          try {
+            localStorage.setItem("poker_cheat_theme", val);
+          } catch (e) {}
+        }
+
+        const prefersDark =
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        let theme = getSavedTheme() || (prefersDark ? "dark" : "light");
+
+        function applyTheme(t) {
+          root.setAttribute("data-theme", t);
+          btn.textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
+          if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#0B1120" : "#F1F5F9");
+        }
+        applyTheme(theme);
+
+        btn.addEventListener("click", function () {
+          theme = theme === "dark" ? "light" : "dark";
+          applyTheme(theme);
+          saveTheme(theme);
+        });
+
+        // Highlight active nav tab on scroll
+        const links = Array.from(document.querySelectorAll(".nav a"));
+        const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+        function updateActive() {
+          const y = window.scrollY + 90;
+          let idx = 0;
+          sections.forEach((sec, i) => {
+            if (sec && sec.offsetTop <= y) idx = i;
+          });
+          links.forEach((a, i) => a.classList.toggle("active", i === idx));
+        }
+        window.addEventListener("scroll", updateActive, { passive: true });
+        links.forEach((a) =>
+          a.addEventListener("click", function () {
+            links.forEach((l) => l.classList.remove("active"));
+            a.classList.add("active");
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

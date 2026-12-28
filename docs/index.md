@@ -2,6 +2,10 @@
 title: 兰天游
 description: 兰天游（Tianyou Lan）的个人主页，记录具身智能数据基础设施、软件工程与机器学习的思考和实践。
 posts:
+  - title: 德州扑克 · 极简速查（6人桌）
+    url: /poker
+    date: "2026-12-28"
+    standalone: true
   - title: 工具驱动的科学革命
     url: /tool-driven-scientific-revolutions
     date: "2026-10-27"

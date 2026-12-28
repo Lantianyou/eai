@@ -7,6 +7,7 @@ interface HomePost {
   url: string;
   date?: string;
   translation?: boolean;
+  standalone?: boolean;
 }
 
 const { page } = useData();
@@ -20,7 +21,7 @@ function displayDate(date?: string) {
 <template>
   <ol class="home-index">
     <li v-for="(post, index) in posts" :key="post.url">
-      <a :href="post.url">
+      <a :href="post.url" :class="{ 'vp-raw': post.standalone }">
         <span class="home-index-number" aria-hidden="true">
           {{ String(index + 1).padStart(2, "0") }}
         </span>
